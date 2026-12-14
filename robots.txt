@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://age-calculator-calculator-0fda.vercel.app/sitemap.xml
