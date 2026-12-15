@@ -85,22 +85,46 @@ var genBtn=document.getElementById('genBtn');
 var dlBtn=document.getElementById('dlBtn');
 var qrBox=document.getElementById('qrBox');
 var qrFrame=document.getElementById('qrFrame');
+var hint=document.querySelector('#qrBox .hint');
+var defaultHint=hint.textContent;
+
+// If the first library source fails to load, try a second one.
+// The QR code is always created in the visitor's own browser —
+// their link or text is never sent to any other service.
+if(!window.QRCode){
+  var backup=document.createElement('script');
+  backup.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+  document.head.appendChild(backup);
+}
+
+function showError(message){
+  qrFrame.innerHTML='';
+  qrBox.style.display='block';
+  hint.textContent=message;
+  dlBtn.disabled=true;
+}
 
 function makeQR(){
   var text=qrText.value.trim();
   if(!text){qrText.focus();qrText.style.borderColor='#e05252';return;}
   qrText.style.borderColor='#ddd';
+  if(text.length>1000){
+    showError('That text is too long for one QR code. Please shorten it and try again.');
+    return;
+  }
+  if(!window.QRCode){
+    showError('The QR maker could not load. Please check your connection and refresh the page.');
+    return;
+  }
   qrFrame.innerHTML='';
   qrBox.style.display='block';
-  if(window.QRCode){
+  hint.textContent=defaultHint;
+  try{
     new QRCode(qrFrame,{text:text,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});
-  }else{
-    var img=document.createElement('img');
-    img.alt='Your QR code';
-    img.src='https://api.qrserver.com/v1/create-qr-code/?size=512x512&data='+encodeURIComponent(text);
-    qrFrame.appendChild(img);
+    dlBtn.disabled=false;
+  }catch(e){
+    showError('That text is too long for one QR code. Please shorten it and try again.');
   }
-  dlBtn.disabled=false;
 }
 
 function downloadQR(){
