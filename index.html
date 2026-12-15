@@ -4,213 +4,148 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Age Calculator — Calculate Your Exact Age in Years, Months & Days</title>
-<meta name="description" content="Free online age calculator. Find your exact age in years, months, days, weeks, hours and minutes. Plus next birthday countdown and zodiac sign.">
-<meta name="keywords" content="age calculator, age calculator by date of birth, exact age, birthday countdown, how old am i">
+<meta name="description" content="Free online age calculator. Find your exact age in years, months, days, weeks, hours, minutes and seconds. Plus next birthday countdown and zodiac sign. Fast, mobile-friendly, 100% free.">
+<meta name="keywords" content="age calculator, calculate age, age calculator by date of birth, exact age, birthday countdown, how old am i">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://age-calculator-calculator-0fda.vercel.app/">
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Age Calculator — Calculate Your Exact Age">
 <meta property="og:description" content="Find your exact age in years, months, days and more. Free & instant.">
 <meta property="og:url" content="https://age-calculator-calculator-0fda.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<!-- JSON-LD Schema -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Age Calculator",
-  "url": "https://age-calculator-calculator-0fda.vercel.app/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Free online age calculator. Calculate exact age in years, months, days, and get next birthday countdown."
-}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Age Calculator","url":"https://age-calculator-calculator-0fda.vercel.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online age calculator. Calculate exact age in years, months, days, and get next birthday countdown."}
 </script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, Roboto, Helvetica, Arial, sans-serif; }
-  body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex; flex-direction: column; align-items: center;
-    padding: 20px; color: #fff;
-  }
-  .container { width: 100%; max-width: 720px; }
-  header { text-align: center; margin: 20px 0 30px; }
-  header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-  header p { opacity: .85; font-size: 1.05rem; }
-  .card {
-    background: rgba(255,255,255,.12);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.2);
-  }
-  label { display: block; margin-bottom: 8px; font-weight: 600; font-size: .95rem; }
-  input[type="date"] {
-    width: 100%; padding: 14px 16px; border-radius: 12px; border: none;
-    font-size: 1.05rem; margin-bottom: 18px; outline: none;
-  }
-  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  button {
-    flex: 1; min-width: 140px; padding: 14px 20px; border: none; border-radius: 12px;
-    font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform .15s, box-shadow .15s;
-  }
-  button.primary { background: #ffce54; color: #4a3800; }
-  button.secondary { background: rgba(255,255,255,.2); color: #fff; border: 1px solid rgba(255,255,255,.4); }
-  button:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
-  .error { color: #ffd3d3; margin-top: 12px; font-size: .95rem; display: none; }
-  #result { display: none; margin-top: 28px; }
-  .age-hero { text-align: center; margin-bottom: 22px; }
-  .age-hero .num { font-size: 3.2rem; font-weight: 800; }
-  .age-hero .unit { font-size: 1.1rem; opacity: .9; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .stat {
-    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.2);
-    border-radius: 14px; padding: 16px; text-align: center;
-  }
-  .stat .val { font-size: 1.6rem; font-weight: 800; }
-  .stat .lbl { font-size: .82rem; opacity: .85; margin-top: 4px; }
-  .countdown { text-align: center; margin-top: 22px; font-size: 1.05rem; background: rgba(0,0,0,.18); border-radius: 14px; padding: 16px; }
-  .countdown b { color: #ffce54; }
-  .zodiac { text-align: center; margin-top: 14px; font-size: .95rem; opacity: .9; }
-  .copy-btn { margin-top: 18px; width: 100%; background: rgba(255,255,255,.2); color: #fff; border: 1px solid rgba(255,255,255,.4); }
-  footer { margin: 34px 0 12px; text-align: center; font-size: .85rem; opacity: .75; }
-  @media (max-width: 480px) {
-    header h1 { font-size: 1.6rem; }
-    .age-hero .num { font-size: 2.4rem; }
-    .card { padding: 20px; }
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);min-height:100vh;color:#fff;padding:16px}
+.container{max-width:640px;margin:0 auto;text-align:center}
+h1{font-size:32px;margin:18px 0 6px}
+.sub{opacity:.85;margin-bottom:6px}
+nav{display:flex;gap:10px;justify-content:center;margin:16px 0 22px;flex-wrap:wrap}
+nav a{background:rgba(255,255,255,.15);padding:8px 16px;border-radius:20px;color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;border:1px solid rgba(255,255,255,.3)}
+nav a.active{background:rgba(255,255,255,.3)}
+.card{background:#fff;color:#1a1a2e;border-radius:20px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:left}
+label{font-weight:600;display:block;margin-bottom:8px}
+input[type=date]{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:16px;font-family:inherit}
+.btn-row{display:flex;gap:10px;margin-top:16px}
+button{flex:1;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:#2c5364;color:#fff}
+.secondary{background:#eef3f5;color:#203a43}
+#error{color:#d33;margin-top:12px;font-size:14px;min-height:18px}
+#result{display:none;margin-top:10px;text-align:center}
+.age-hero .num{font-size:56px;font-weight:800;color:#2c5364;line-height:1}
+.age-hero .unit{color:#555;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#eef3f5;border-radius:12px;padding:12px 6px}
+.stat b{display:block;font-size:18px;color:#203a43}
+.stat span{font-size:12px;color:#666}
+.extra{font-size:15px;line-height:1.7;color:#333}
+section.info{background:#fff;color:#1a1a2e;border-radius:20px;padding:24px 22px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);line-height:1.65;font-size:15px;text-align:left}
+section.info h2{font-size:20px;margin:14px 0 6px}
+section.info h2:first-child{margin-top:0}
+footer{opacity:.85;font-size:13px;margin:20px 0 6px}
 </style>
 </head>
 <body>
 <div class="container">
-  <header>
-    <h1>🎂 Age Calculator</h1>
-    <p>Find your exact age — down to the day, hour and minute.</p>
-  </header>
+<h1>🎂 Age Calculator</h1>
+<p class="sub">Find your exact age — down to the day, hour and minute.</p>
+<nav>
+<a href="index.html" class="active">🎂 Age Calculator</a>
+<a href="gpa.html">🎓 GPA Calculator</a>
+<a href="qr.html">📱 QR Code Generator</a>
+</nav>
 
-  <nav style="display:flex; gap:10px; justify-content:center; margin: 16px 0 22px; flex-wrap:wrap;">
-    <a href="index.html" style="background:rgba(255,255,255,.3); padding:8px 16px; border-radius:20px; color:#fff; text-decoration:none; font-size:.9rem; font-weight:600;">🎂 Age Calculator</a>
-    <a href="gpa.html<a href="qr.html">📱 QR Code Generator</a>" style="background:rgba(255,255,255,.15); padding:8px 16px; border-radius:20px; color:#fff; text-decoration:none; font-size:.9rem; font-weight:600; border:1px solid rgba(255,255,255,.3);">🎓 GPA Calculator</a>
-  </nav>
+<div class="card">
+<label for="dob">📅 Date of Birth</label>
+<input type="date" id="dob">
+<div class="btn-row">
+<button class="primary" onclick="calculate()">Calculate Age</button>
+<button class="secondary" onclick="resetAll()">Reset</button>
+</div>
+<p id="error"></p>
+<div id="result">
+<div class="age-hero">
+<div class="num" id="heroAge">–</div>
+<div class="unit">years old</div>
+</div>
+<p class="extra" id="exactAge"></p>
+<div class="grid">
+<div class="stat"><b id="sMonths">–</b><span>Total Months</span></div>
+<div class="stat"><b id="sWeeks">–</b><span>Total Weeks</span></div>
+<div class="stat"><b id="sDays">–</b><span>Total Days</span></div>
+<div class="stat"><b id="sHours">–</b><span>Total Hours</span></div>
+<div class="stat"><b id="sMinutes">–</b><span>Total Minutes</span></div>
+<div class="stat"><b id="sSeconds">–</b><span>Total Seconds</span></div>
+</div>
+<p class="extra" id="extraInfo"></p>
+<div class="btn-row">
+<button class="secondary" onclick="copyResult()">📋 Copy Result</button>
+</div>
+</div>
+</div>
 
-  <div class="card">
-    <label for="dob">📅 Date of Birth</label>
-    <input type="date" id="dob" max="">
-    <div class="btn-row">
-      <button class="primary" onclick="calculate()">Calculate Age</button>
-      <button class="secondary" onclick="reset()">Reset</button>
-    </div>
-    <p class="error" id="error"></p>
+<section class="info">
+<h2>How does the age calculator work?</h2>
+<p>Enter your date of birth and tap <strong>Calculate Age</strong>. You will instantly see your exact age in years, months and days, plus your total months, weeks, days, hours, minutes and seconds lived.</p>
+<h2>What else does it show?</h2>
+<p>It also tells you the weekday you were born on, your zodiac sign, and a countdown to your next birthday — so you always know how many days are left to celebrate.</p>
+<h2>Is my date of birth stored?</h2>
+<p>No. Everything is calculated in your browser. No data is stored or sent anywhere.</p>
+</section>
 
-    <div id="result">
-      <div class="age-hero">
-        <div class="num" id="heroAge">–</div>
-        <div class="unit">years old</div>
-      </div>
-      <div class="grid">
-        <div class="stat"><div class="val" id="months">–</div><div class="lbl">Total Months</div></div>
-        <div class="stat"><div class="val" id="weeks">–</div><div class="lbl">Total Weeks</div></div>
-        <div class="stat"><div class="val" id="days">–</div><div class="lbl">Total Days</div></div>
-        <div class="stat"><div class="val" id="hours">–</div><div class="lbl">Total Hours</div></div>
-        <div class="stat"><div class="val" id="minutes">–</div><div class="lbl">Total Minutes</div></div>
-        <div class="stat"><div class="val" id="seconds">–</div><div class="lbl">Total Seconds</div></div>
-      </div>
-      <div class="countdown" id="countdown"></div>
-      <div class="zodiac" id="zodiac"></div>
-      <button class="copy-btn" onclick="copyResult()">📋 Copy Result</button>
-    </div>
-  </div>
-
-  <footer>© 2025 Age Calculator • Free forever • No data stored</footer>
+<footer>© 2025 Age Calculator • Free forever • No data stored</footer>
 </div>
 
 <script>
-  document.getElementById('dob').max = new Date().toISOString().split('T')[0];
-  let ageData = null;
-
-  function zodiacSign(month, day) {
-    const signs = [
-      [1,19,"Capricorn ♑"],[2,18,"Aquarius ♒"],[3,20,"Pisces ♓"],[4,19,"Aries ♈"],
-      [5,20,"Taurus ♉"],[6,20,"Gemini ♊"],[7,22,"Cancer ♋"],[8,22,"Leo ♌"],
-      [9,22,"Virgo ♍"],[10,22,"Libra ♎"],[11,21,"Scorpio ♏"],[12,21,"Sagittarius ♐"],[12,31,"Capricorn ♑"]
-    ];
-    for (const [m, d, s] of signs) {
-      if (month < m || (month === m && day <= d)) return s;
-    }
-    return "";
-  }
-
-  function calculate() {
-    const dobVal = document.getElementById('dob').value;
-    const err = document.getElementById('error');
-    err.style.display = 'none';
-    if (!dobVal) { err.textContent = '⚠️ Please select your date of birth.'; err.style.display = 'block'; return; }
-
-    const dob = new Date(dobVal + 'T00:00:00');
-    const now = new Date();
-    if (dob > now) { err.textContent = '⚠️ Date of birth cannot be in the future.'; err.style.display = 'block'; return; }
-
-    let years = now.getFullYear() - dob.getFullYear();
-    let months = now.getMonth() - dob.getMonth();
-    let days = now.getDate() - dob.getDate();
-    if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
-    if (months < 0) { years--; months += 12; }
-
-    const diffMs = now - dob;
-    const totalDays = Math.floor(diffMs / 86400000);
-    const totalMonths = years * 12 + months;
-    const totalWeeks = Math.floor(totalDays / 7);
-    const totalHours = Math.floor(diffMs / 3600000);
-    const totalMinutes = Math.floor(diffMs / 60000);
-    const totalSeconds = Math.floor(diffMs / 1000);
-
-    const nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
-    if (nextBday <= now) nextBday.setFullYear(nextBday.getFullYear() + 1);
-    const bDiff = nextBday - now;
-    const bDays = Math.floor(bDiff / 86400000);
-    const bHours = Math.floor(bDiff / 3600000) % 24;
-    const bMins = Math.floor(bDiff / 60000) % 60;
-
-    const bornDay = dob.toLocaleDateString('en-US', { weekday: 'long' });
-
-    ageData = { years, months, days, totalDays, totalWeeks, totalMonths, totalHours, totalMinutes, totalSeconds, bornDay };
-
-    document.getElementById('heroAge').textContent = years;
-    document.getElementById('months').textContent = totalMonths.toLocaleString();
-    document.getElementById('weeks').textContent = totalWeeks.toLocaleString();
-    document.getElementById('days').textContent = totalDays.toLocaleString();
-    document.getElementById('hours').textContent = totalHours.toLocaleString();
-    document.getElementById('minutes').textContent = totalMinutes.toLocaleString();
-    document.getElementById('seconds').textContent = totalSeconds.toLocaleString();
-    document.getElementById('countdown').innerHTML = '🎉 Next birthday in <b>' + bDays + ' days, ' + bHours + ' hours, ' + bMins + ' minutes</b>';
-    document.getElementById('zodiac').textContent = '⭐ Zodiac sign: ' + zodiacSign(dob.getMonth() + 1, dob.getDate()) + '  •  Born on a ' + bornDay;
-    document.getElementById('result').style.display = 'block';
-    document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function reset() {
-    document.getElementById('dob').value = '';
-    document.getElementById('result').style.display = 'none';
-    document.getElementById('error').style.display = 'none';
-    ageData = null;
-  }
-
-  function copyResult() {
-    if (!ageData) return;
-    const t = 'My exact age: ' + ageData.years + ' years, ' + ageData.months + ' months, ' + ageData.days + ' days\n' +
-              'Total: ' + ageData.totalDays.toLocaleString() + ' days | ' + ageData.totalWeeks.toLocaleString() + ' weeks | ' + ageData.totalMonths.toLocaleString() + ' months\n' +
-              'Born on a ' + ageData.bornDay;
-    navigator.clipboard.writeText(t).then(() => {
-      const btn = document.querySelector('.copy-btn');
-      btn.textContent = '✅ Copied!';
-      setTimeout(() => btn.textContent = '📋 Copy Result', 1500);
-    });
-  }
-
-  document.getElementById('dob').addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+var lastResult='';
+function fmt(n){return n.toLocaleString('en-US');}
+function zodiac(d){
+  var m=d.getMonth()+1,day=d.getDate();
+  var z=[['Capricorn',19],['Aquarius',18],['Pisces',20],['Aries',19],['Taurus',20],['Gemini',20],['Cancer',22],['Leo',22],['Virgo',22],['Libra',22],['Scorpio',21],['Sagittarius',21],['Capricorn',31]];
+  return day<z[m-1][1]?z[m-1][0]:z[m][0];
+}
+function calculate(){
+  var v=document.getElementById('dob').value;
+  var err=document.getElementById('error');
+  if(!v){err.textContent='Please select your date of birth first.';return;}
+  var dob=new Date(v+'T00:00:00');
+  var now=new Date();
+  if(dob>now){err.textContent='Date of birth cannot be in the future.';return;}
+  err.textContent='';
+  var years=now.getFullYear()-dob.getFullYear();
+  var months=now.getMonth()-dob.getMonth();
+  var days=now.getDate()-dob.getDate();
+  if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+  if(months<0){years--;months+=12;}
+  var diffMs=now-dob;
+  var totalDays=Math.floor(diffMs/86400000);
+  document.getElementById('heroAge').textContent=years;
+  document.getElementById('exactAge').innerHTML='You are <strong>'+years+' years, '+months+' months and '+days+' days</strong> old.';
+  document.getElementById('sMonths').textContent=fmt(years*12+months);
+  document.getElementById('sWeeks').textContent=fmt(Math.floor(totalDays/7));
+  document.getElementById('sDays').textContent=fmt(totalDays);
+  document.getElementById('sHours').textContent=fmt(Math.floor(diffMs/3600000));
+  document.getElementById('sMinutes').textContent=fmt(Math.floor(diffMs/60000));
+  document.getElementById('sSeconds').textContent=fmt(Math.floor(diffMs/1000));
+  var next=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
+  if(next<=now)next=new Date(now.getFullYear()+1,dob.getMonth(),dob.getDate());
+  var toNext=Math.ceil((next-now)/86400000);
+  var weekday=dob.toLocaleDateString('en-US',{weekday:'long'});
+  document.getElementById('extraInfo').innerHTML='🎉 Next birthday in <strong>'+toNext+' days</strong><br>📆 Born on a <strong>'+weekday+'</strong> · ♈ Zodiac sign: <strong>'+zodiac(dob)+'</strong>';
+  document.getElementById('result').style.display='block';
+  lastResult='I am '+years+' years, '+months+' months and '+days+' days old ('+fmt(totalDays)+' days total). Next birthday in '+toNext+' days.';
+}
+function resetAll(){
+  document.getElementById('dob').value='';
+  document.getElementById('error').textContent='';
+  document.getElementById('result').style.display='none';
+}
+function copyResult(){
+  if(lastResult&&navigator.clipboard)navigator.clipboard.writeText(lastResult);
+}
+document.getElementById('dob').max=new Date().toISOString().split('T')[0];
 </script>
 </body>
 </html>
