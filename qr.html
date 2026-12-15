@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Create Free QR Codes Online Instantly</title>
+<meta name="description" content="Free online QR code generator. Create QR codes for links, text, Wi-Fi, WhatsApp and more in seconds. Download your QR code as a PNG image — no sign-up needed.">
+<meta name="keywords" content="qr code generator, create qr code, free qr code, qr code maker, qr code for link, qr code download png">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://age-calculator-calculator-0fda.vercel.app/qr.html">
+<meta property="og:title" content="QR Code Generator — Create Free QR Codes Online">
+<meta property="og:description" content="Create a QR code for any link or text in seconds and download it as PNG. Free, no sign-up.">
+<meta property="og:url" content="https://age-calculator-calculator-0fda.vercel.app/qr.html">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://age-calculator-calculator-0fda.vercel.app/qr.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online QR code generator. Create QR codes for links and text and download them as PNG."}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);min-height:100vh;color:#1a1a2e;padding:16px}
+.wrap{max-width:640px;margin:0 auto}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 18px}
+nav a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600}
+nav a.active{background:#fff;color:#203a43}
+.card{background:#fff;border-radius:20px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h1{font-size:28px;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#555;margin-bottom:22px;font-size:15px}
+label{font-weight:600;display:block;margin-bottom:8px}
+textarea{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:16px;resize:vertical;min-height:64px;font-family:inherit}
+textarea:focus{outline:none;border-color:#2c5364}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button{flex:1;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;min-width:140px}
+.primary{background:#2c5364;color:#fff}
+.secondary{background:#eef3f5;color:#203a43}
+button:disabled{opacity:.45;cursor:not-allowed}
+#qrBox{display:none;text-align:center;margin-top:24px}
+#qrBox .frame{display:inline-block;padding:16px;background:#fff;border:2px dashed #c9d6dc;border-radius:16px}
+#qrBox img,#qrBox canvas{max-width:260px;width:100%;height:auto;display:block}
+.hint{color:#666;font-size:14px;margin-top:12px;text-align:center}
+section.info{background:#fff;border-radius:20px;padding:24px 22px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);line-height:1.65;font-size:15px}
+section.info h2{font-size:20px;margin:14px 0 6px}
+section.info h2:first-child{margin-top:0}
+footer{text-align:center;color:rgba(255,255,255,.85);font-size:13px;margin:20px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a href="index.html">🎂 Age Calculator</a>
+<a href="gpa.html">🎓 GPA Calculator</a>
+<a href="qr.html" class="active">📱 QR Code Generator</a>
+</nav>
+
+<div class="card">
+<h1>📱 QR Code Generator</h1>
+<p class="sub">Create a free QR code for any link or text — download it as a PNG image.</p>
+<label for="qrText">Enter a link or text</label>
+<textarea id="qrText" placeholder="https://example.com  or  any text you like"></textarea>
+<div class="row">
+<button class="primary" id="genBtn">Create QR Code</button>
+<button class="secondary" id="dlBtn" disabled>⬇ Download PNG</button>
+</div>
+<div id="qrBox">
+<div class="frame" id="qrFrame"></div>
+<p class="hint">Point your phone camera at it to test — then download and share it anywhere.</p>
+</div>
+</div>
+
+<section class="info">
+<h2>How to create a QR code</h2>
+<p>Paste any link (your website, Instagram, WhatsApp, YouTube video) or type any text, tap <strong>Create QR Code</strong>, and download the image. Anyone who scans it with their phone camera will open your link instantly.</p>
+<h2>What can I use a QR code for?</h2>
+<p>QR codes are perfect for shop posters, business cards, menus, event invites, Wi-Fi sharing, product packaging and social media profiles. Print it, stick it, or share the image online.</p>
+<h2>Is it really free?</h2>
+<p>Yes — unlimited QR codes, no sign-up, and the codes never expire because your link is stored directly inside the QR code itself.</p>
+</section>
+
+<footer>Free online tools — Age Calculator · GPA Calculator · QR Code Generator</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var qrText=document.getElementById('qrText');
+var genBtn=document.getElementById('genBtn');
+var dlBtn=document.getElementById('dlBtn');
+var qrBox=document.getElementById('qrBox');
+var qrFrame=document.getElementById('qrFrame');
+
+function makeQR(){
+  var text=qrText.value.trim();
+  if(!text){qrText.focus();qrText.style.borderColor='#e05252';return;}
+  qrText.style.borderColor='#ddd';
+  qrFrame.innerHTML='';
+  qrBox.style.display='block';
+  if(window.QRCode){
+    new QRCode(qrFrame,{text:text,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});
+  }else{
+    var img=document.createElement('img');
+    img.alt='Your QR code';
+    img.src='https://api.qrserver.com/v1/create-qr-code/?size=512x512&data='+encodeURIComponent(text);
+    qrFrame.appendChild(img);
+  }
+  dlBtn.disabled=false;
+}
+
+function downloadQR(){
+  var canvas=qrFrame.querySelector('canvas');
+  var img=qrFrame.querySelector('img');
+  var a=document.createElement('a');
+  a.download='qr-code.png';
+  if(canvas){
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+  }else if(img){
+    fetch(img.src).then(function(r){return r.blob();}).then(function(b){
+      a.href=URL.createObjectURL(b);a.click();
+    }).catch(function(){window.open(img.src,'_blank');});
+  }
+}
+
+genBtn.addEventListener('click',makeQR);
+dlBtn.addEventListener('click',downloadQR);
+qrText.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();makeQR();}
+});
+</script>
+</body>
+</html>
