@@ -3,81 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QR Code Generator — Create Free QR Codes Online Instantly</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%234f46e5%27/%3E%3Cstop offset=%27.55%27 stop-color=%27%237c3aed%27/%3E%3Cstop offset=%271%27 stop-color=%27%2306b6d4%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2734%27 font-weight=%27800%27 fill=%27%23fff%27 text-anchor=%27middle%27%3E%C3%B7%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1226">
+<title>QR Code Generator — Create Free QR Codes Online Instantly | CalcHub</title>
 <meta name="description" content="Free online QR code generator. Create QR codes for links, text, Wi-Fi, WhatsApp and more in seconds. Download your QR code as a PNG image — no sign-up needed.">
-<meta name="keywords" content="qr code generator, create qr code, free qr code, qr code maker, qr code for link, qr code download png">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://age-calculator-calculator-0fda.vercel.app/qr.html">
-<meta property="og:title" content="QR Code Generator — Create Free QR Codes Online">
-<meta property="og:description" content="Create a QR code for any link or text in seconds and download it as PNG. Free, no sign-up.">
-<meta property="og:url" content="https://age-calculator-calculator-0fda.vercel.app/qr.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcHub">
+<meta property="og:title" content="QR Code Generator — Create Free QR Codes Online Instantly | CalcHub">
+<meta property="og:description" content="Free online QR code generator. Create QR codes for links, text, Wi-Fi, WhatsApp and more in seconds. Download your QR code as a PNG image — no sign-up needed.">
+<meta property="og:url" content="https://age-calculator-calculator-0fda.vercel.app/qr.html">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://age-calculator-calculator-0fda.vercel.app/qr.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online QR code generator. Create QR codes for links and text and download them as PNG."}
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);min-height:100vh;color:#1a1a2e;padding:16px}
-.wrap{max-width:640px;margin:0 auto}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 18px}
-nav a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600}
-nav a.active{background:#fff;color:#203a43}
-.card{background:#fff;border-radius:20px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-h1{font-size:28px;text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:#555;margin-bottom:22px;font-size:15px}
+:root{
+--navy:#0b1226;--navy2:#131c3a;--indigo:#4f46e5;--violet:#7c3aed;--cyan:#06b6d4;
+--grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#06b6d4 130%);
+--ink:#0f172a;--body:#334155;--muted:#64748b;--line:#e6e9f2;--bg:#f5f7fc;--soft:#eef2ff;
+--shadow-sm:0 2px 10px rgba(15,23,42,.05);--shadow:0 10px 30px rgba(15,23,42,.08);
+--shadow-lg:0 24px 50px rgba(49,46,129,.16);--radius:18px;
+}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--indigo)}
+::selection{background:#c7d2fe}
+:focus-visible{outline:3px solid rgba(99,102,241,.55);outline-offset:2px;border-radius:6px}
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(230,233,242,.9);box-shadow:0 4px 24px rgba(15,23,42,.05)}
+.header-in{max-width:1120px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:23px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.6px}
+.logo span:not(.logo-mark){background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(79,70,229,.35);flex:none}
+.logo-mark svg{width:20px;height:20px}
+nav.main{display:flex;gap:2px;flex-wrap:wrap}
+nav.main a{color:var(--body);text-decoration:none;font-weight:600;font-size:15px;padding:8px 13px;border-radius:999px;transition:background .18s,color .18s}
+nav.main a:hover{background:var(--soft);color:var(--indigo)}
+nav.main a.active{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:19px;line-height:1;padding:8px 13px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow-sm)}
+/* ---------- Layout ---------- */
+main{max-width:1120px;margin:0 auto;padding:40px 20px 64px}
+.narrow{max-width:780px;margin:0 auto}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main>*{animation:fadeUp .55s ease both}
+main>*:nth-child(2){animation-delay:.07s}
+main>*:nth-child(3){animation-delay:.14s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:28px;padding:64px 24px 52px;margin-bottom:8px;background:radial-gradient(720px 340px at 15% -10%,rgba(6,182,212,.5),transparent 60%),radial-gradient(640px 320px at 90% 0%,rgba(167,139,250,.55),transparent 60%),linear-gradient(140deg,#0b1226 0%,#1e1b4b 55%,#312e81 100%);box-shadow:var(--shadow-lg)}
+.hero::after{content:"";position:absolute;inset:auto -60px -130px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.45),transparent 65%)}
+.hero h1{position:relative;z-index:1;font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1.4px;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(90deg,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;z-index:1;font-size:18px;color:#cbd5e1;max-width:640px;margin:0 auto}
+.hero-cta{position:relative;z-index:1;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero-cta a{text-decoration:none;font-weight:700;font-size:15.5px;padding:13px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s}
+.hero-cta a:hover{transform:translateY(-2px)}
+.cta-main{background:#fff;color:#312e81;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.cta-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.trust{position:relative;z-index:1;display:flex;gap:10px 34px;justify-content:center;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.trust div{text-align:center}
+.trust b{display:block;font-size:20px;letter-spacing:-.3px}
+.trust span{font-size:13px;color:#a5b4fc}
+/* ---------- Page head / cards ---------- */
+.page-head{text-align:center;margin-bottom:28px}
+.page-head h1{font-size:clamp(30px,5vw,40px);letter-spacing:-1px;margin-bottom:8px}
+.page-head p{color:var(--muted);font-size:17px;max-width:600px;margin:0 auto}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin:30px 0}
+.tool-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s,border-color .22s;display:block;overflow:hidden}
+.tool-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--grad);opacity:0;transition:opacity .22s}
+.tool-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#c7d2fe}
+.tool-card:hover::before{opacity:1}
+.tool-card .icon{width:62px;height:62px;border-radius:18px;background:linear-gradient(140deg,#eef2ff,#ecfeff);border:1px solid #e0e7ff;display:flex;align-items:center;justify-content:center;font-size:31px;margin-bottom:18px}
+.tool-card h2{font-size:21px;letter-spacing:-.3px;margin-bottom:8px}
+.tool-card p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.tool-card .go{color:var(--indigo);font-weight:700;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 28px;box-shadow:var(--shadow)}
+.info{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 28px;margin-top:24px;box-shadow:var(--shadow-sm)}
+.info h2{font-size:21px;letter-spacing:-.3px;margin:20px 0 6px}
+.info h2:first-child{margin-top:0}
+.info p,.info li{color:var(--body);font-size:15.5px}
+.info ul{margin:6px 0 6px 20px}
+/* ---------- Forms / buttons ---------- */
 label{font-weight:600;display:block;margin-bottom:8px}
-textarea{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:16px;resize:vertical;min-height:64px;font-family:inherit}
-textarea:focus{outline:none;border-color:#2c5364}
-.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-button{flex:1;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;min-width:140px}
-.primary{background:#2c5364;color:#fff}
-.secondary{background:#eef3f5;color:#203a43}
-button:disabled{opacity:.45;cursor:not-allowed}
-#qrBox{display:none;text-align:center;margin-top:24px}
-#qrBox .frame{display:inline-block;padding:16px;background:#fff;border:2px dashed #c9d6dc;border-radius:16px}
+input[type=date],input[type=text],input[type=number],textarea,select{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fbfcff;color:var(--ink);transition:border-color .18s,box-shadow .18s,background .18s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--indigo);background:#fff;box-shadow:0 0 0 4px rgba(99,102,241,.16)}
+textarea{resize:vertical;min-height:64px}
+.btn-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+button{font-family:inherit}
+.btn{flex:1;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;min-width:140px;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.32)}
+.primary:hover:not(:disabled){box-shadow:0 14px 30px rgba(79,70,229,.4)}
+.secondary{background:var(--soft);color:#3730a3}
+.secondary:hover:not(:disabled){background:#e0e7ff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.error{color:#dc2626;margin-top:12px;font-size:15px;min-height:20px;text-align:center}
+/* ---------- Footer ---------- */
+footer{background:radial-gradient(600px 260px at 10% 0%,rgba(79,70,229,.35),transparent 60%),linear-gradient(160deg,#0b1226,#131c3a);color:#cbd5e1}
+.footer-in{max-width:1120px;margin:0 auto;padding:52px 20px 36px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px}
+footer .logo{color:#fff}
+footer p{font-size:14px;margin-top:12px;max-width:330px;color:#94a3b8}
+footer h3{color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none}
+footer li{margin-bottom:9px}
+footer a{color:#cbd5e1;text-decoration:none;font-size:14.5px;transition:color .15s}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.09);text-align:center;padding:18px 16px;font-size:13px;color:#94a3b8}
+/* ---------- Responsive ---------- */
+@media(max-width:860px){
+  .burger{display:block}
+  nav.main{display:none;position:absolute;top:calc(100% + 8px);left:12px;right:12px;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg)}
+  nav.main.open{display:flex;animation:fadeUp .25s ease both}
+  nav.main a{padding:13px 16px;border-radius:12px}
+  .hero{padding:48px 20px 40px;border-radius:24px}
+  main{padding:28px 16px 52px}
+  .card,.info{padding:26px 20px}
+  .footer-in{grid-template-columns:1fr;gap:28px;padding:44px 20px 30px}
+}
+
+#qrBox{display:none;text-align:center;margin-top:26px}
+#qrBox .frame{display:inline-block;padding:18px;background:#fff;border:2px dashed #a5b4fc;border-radius:20px;box-shadow:var(--shadow)}
 #qrBox img,#qrBox canvas{max-width:260px;width:100%;height:auto;display:block}
-.hint{color:#666;font-size:14px;margin-top:12px;text-align:center}
-section.info{background:#fff;border-radius:20px;padding:24px 22px;margin-top:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);line-height:1.65;font-size:15px}
-section.info h2{font-size:20px;margin:14px 0 6px}
-section.info h2:first-child{margin-top:0}
-footer{text-align:center;color:rgba(255,255,255,.85);font-size:13px;margin:20px 0 6px}
+.hint{color:var(--muted);font-size:14px;margin-top:14px;text-align:center}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
-<a href="index.html">🎂 Age Calculator</a>
-<a href="gpa.html">🎓 GPA Calculator</a>
-<a href="qr.html" class="active">📱 QR Code Generator</a>
-</nav>
+<header><div class="header-in">
+<a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/><circle cx="12" cy="6" r="1.6" fill="#fff" stroke="none"/><circle cx="12" cy="18" r="1.6" fill="#fff" stroke="none"/></svg></span>Calc<span>Hub</span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+<nav class="main" id="mainNav"><a href="index.html">Home</a><a href="age.html">Age Calculator</a><a href="gpa.html">GPA Calculator</a><a href="qr.html" class=active>QR Generator</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main>
 
+<div class="narrow">
+<div class="page-head"><h1>📱 QR Code Generator</h1>
+<p>Create a free QR code for any link or text — download it as a PNG image.</p></div>
 <div class="card">
-<h1>📱 QR Code Generator</h1>
-<p class="sub">Create a free QR code for any link or text — download it as a PNG image.</p>
 <label for="qrText">Enter a link or text</label>
 <textarea id="qrText" placeholder="https://example.com  or  any text you like"></textarea>
-<div class="row">
-<button class="primary" id="genBtn">Create QR Code</button>
-<button class="secondary" id="dlBtn" disabled>⬇ Download PNG</button>
+<div class="btn-row">
+<button class="btn primary" id="genBtn">Create QR Code</button>
+<button class="btn secondary" id="dlBtn" disabled>⬇ Download PNG</button>
 </div>
 <div id="qrBox">
 <div class="frame" id="qrFrame"></div>
 <p class="hint">Point your phone camera at it to test — then download and share it anywhere.</p>
 </div>
 </div>
-
 <section class="info">
 <h2>How to create a QR code</h2>
 <p>Paste any link (your website, Instagram, WhatsApp, YouTube video) or type any text, tap <strong>Create QR Code</strong>, and download the image. Anyone who scans it with their phone camera will open your link instantly.</p>
 <h2>What can I use a QR code for?</h2>
 <p>QR codes are perfect for shop posters, business cards, menus, event invites, Wi-Fi sharing, product packaging and social media profiles. Print it, stick it, or share the image online.</p>
-<h2>Is it really free?</h2>
-<p>Yes — unlimited QR codes, no sign-up, and the codes never expire because your link is stored directly inside the QR code itself.</p>
+<h2>Is it really free? Do codes expire?</h2>
+<p>Yes, it is free with unlimited QR codes and no sign-up. Your link is stored directly inside the QR code itself, so codes never expire — just note that the link inside a printed code cannot be changed later.</p>
+<h2>Is my text private?</h2>
+<p>Yes. Your QR code is created entirely in your own browser. The link or text you enter is never sent to any server.</p>
 </section>
-
-<footer>Free online tools — Age Calculator · GPA Calculator · QR Code Generator</footer>
 </div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 var qrText=document.getElementById('qrText');
@@ -87,27 +173,21 @@ var qrBox=document.getElementById('qrBox');
 var qrFrame=document.getElementById('qrFrame');
 var hint=document.querySelector('#qrBox .hint');
 var defaultHint=hint.textContent;
-
-// If the first library source fails to load, try a second one.
-// The QR code is always created in the visitor's own browser —
-// their link or text is never sent to any other service.
 if(!window.QRCode){
   var backup=document.createElement('script');
   backup.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
   document.head.appendChild(backup);
 }
-
 function showError(message){
   qrFrame.innerHTML='';
   qrBox.style.display='block';
   hint.textContent=message;
   dlBtn.disabled=true;
 }
-
 function makeQR(){
   var text=qrText.value.trim();
   if(!text){qrText.focus();qrText.style.borderColor='#e05252';return;}
-  qrText.style.borderColor='#ddd';
+  qrText.style.borderColor='';
   if(text.length>1000){
     showError('That text is too long for one QR code. Please shorten it and try again.');
     return;
@@ -126,7 +206,6 @@ function makeQR(){
     showError('That text is too long for one QR code. Please shorten it and try again.');
   }
 }
-
 function downloadQR(){
   var canvas=qrFrame.querySelector('canvas');
   var img=qrFrame.querySelector('img');
@@ -141,11 +220,33 @@ function downloadQR(){
     }).catch(function(){window.open(img.src,'_blank');});
   }
 }
-
 genBtn.addEventListener('click',makeQR);
 dlBtn.addEventListener('click',downloadQR);
 qrText.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();makeQR();}
+});
+</script>
+
+</main>
+<footer><div class="footer-in">
+<div><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/><circle cx="12" cy="6" r="1.6" fill="#fff" stroke="none"/><circle cx="12" cy="18" r="1.6" fill="#fff" stroke="none"/></svg></span>Calc<span>Hub</span></a>
+<p>Free, fast online tools that work right in your browser. No sign-up, no downloads, no data stored.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="age.html">Age Calculator</a></li>
+<li><a href="gpa.html">GPA Calculator</a></li>
+<li><a href="qr.html">QR Code Generator</a></li>
+</ul></div>
+<div><h3>Company</h3><ul>
+<li><a href="about.html">About Us</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul></div>
+</div><div class="copy">© 2026 CalcHub • Free forever • Your data stays on your device</div></footer>
+<script>
+document.getElementById('burger').addEventListener('click',function(){
+  var nav=document.getElementById('mainNav');
+  var open=nav.classList.toggle('open');
+  this.setAttribute('aria-expanded',open?'true':'false');
 });
 </script>
 </body>
