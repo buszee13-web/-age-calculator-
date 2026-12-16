@@ -4,9 +4,21 @@
     <loc>https://age-calculator-calculator-0fda.vercel.app/</loc>
   </url>
   <url>
+    <loc>https://age-calculator-calculator-0fda.vercel.app/age.html</loc>
+  </url>
+  <url>
     <loc>https://age-calculator-calculator-0fda.vercel.app/gpa.html</loc>
   </url>
   <url>
     <loc>https://age-calculator-calculator-0fda.vercel.app/qr.html</loc>
+  </url>
+  <url>
+    <loc>https://age-calculator-calculator-0fda.vercel.app/about.html</loc>
+  </url>
+  <url>
+    <loc>https://age-calculator-calculator-0fda.vercel.app/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://age-calculator-calculator-0fda.vercel.app/contact.html</loc>
   </url>
 </urlset>
